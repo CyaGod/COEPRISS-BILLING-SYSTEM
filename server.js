@@ -1342,10 +1342,10 @@ app.post('/api/usuarios', autenticarToken, requiereRol('Administrador'), async (
 app.get('/api/db', autenticarToken, async (req, res) => {
     try {
         const [rawExpedientes, rawFacturas, rawHistorialCorreos, bitacoraSeguridad] = await Promise.all([
-            prisma.expediente.findMany({ orderBy: { createdAt: 'desc' }, take: 200 }),
-            prisma.factura.findMany({ orderBy: { createdAt: 'desc' }, take: 200, include: { expediente: true } }),
-            prisma.historialCorreo.findMany({ orderBy: { createdAt: 'desc' }, take: 200, include: { expediente: true } }),
-            prisma.bitacoraSeguridad.findMany({ orderBy: { createdAt: 'desc' }, take: 200 })
+            prisma.expediente.findMany({ orderBy: { createdAt: 'desc' } }),
+            prisma.factura.findMany({ orderBy: { createdAt: 'desc' }, include: { expediente: true } }),
+            prisma.historialCorreo.findMany({ orderBy: { createdAt: 'desc' }, include: { expediente: true } }),
+            prisma.bitacoraSeguridad.findMany({ orderBy: { createdAt: 'desc' } })
         ]);
 
         const expedientes = rawExpedientes.map(e => ({
