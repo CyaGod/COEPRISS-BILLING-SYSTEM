@@ -1237,9 +1237,7 @@ app.get('/api/reportes/excel', autenticarToken, async (req, res) => {
                 'No. Certificado SAT': fac?.noCertificadoSat || e.cfdiNoCertificado || '',
                 'ID Facturama': fac?.facturamaId || '',
                 'Usuario que Registró': e.usuario?.nombreCompleto || 'Sistema',
-                'Banco': e.pagoBanco || e.transferenciaBanco || '',
-                'Referencia de Pago': e.pagoReferencia || e.transferenciaReferencia || '',
-                'Fecha de Pago': e.pagoFecha || e.transferenciaFecha || ''
+                'Referencia de Pago': e.pagoReferencia || e.transferenciaReferencia || ''
             };
         });
 
@@ -1267,9 +1265,7 @@ app.get('/api/reportes/excel', autenticarToken, async (req, res) => {
             'No. Certificado SAT': '',
             'ID Facturama': '',
             'Usuario que Registró': '',
-            'Banco': '',
-            'Referencia de Pago': '',
-            'Fecha de Pago': ''
+            'Referencia de Pago': ''
         }]);
 
         // Ajustar ancho de columnas automáticamente

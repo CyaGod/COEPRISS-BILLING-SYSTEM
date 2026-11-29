@@ -4544,9 +4544,7 @@ function generateClientSideExcel(filename) {
             'No. Certificado SAT': f.noCertificadoSat || f.cfdiNoCertificado || '',
             'ID Facturama': f.facturamaId || '',
             'Usuario que Registró': f.usuario || 'Sistema',
-            'Banco': f.banco || f.pagoBanco || '',
-            'Referencia de Pago': f.referencia || f.pagoReferencia || '',
-            'Fecha de Pago': f.fechaRecibo || f.pagoFecha || ''
+            'Referencia de Pago': f.referencia || f.pagoReferencia || ''
         };
     });
 
